@@ -49,7 +49,7 @@ ATLAS · <operação> · <paradigmas> · <tamanho> → <fases> · lanes: <lanes>
 
 Tocar em gatilho de segurança (abaixo) ou em contrato/API pública força **no mínimo `standard`**.
 
-Para pedidos `large` ou quando a classificação não for óbvia, delegue ao agente `maestro`, que devolve a mesma linha com justificativa.
+Para pedidos `large` ou quando a classificação não for óbvia, delegue ao agente `maestro`, que devolve a mesma linha com justificativa. Despache-o com o papel `classifier` do `atlas-dispatch` (opus/medium).
 
 ## Fases por tamanho
 
@@ -57,9 +57,9 @@ Para pedidos `large` ou quando a classificação não for óbvia, delegue ao age
 |---|---|---|---|---|
 | 1. Pesquisa e reuso (`search-first`, `code-explorer`) | — | leve | sim | sim |
 | 2. Descoberta (`brainstorming` + consultores das lanes) | — | — | sim | sim + `dev-team` ou `council` |
-| 3. Plano (`writing-plans`, tarefas com tag de lane) | — | inline | sim | sim + ADR; `blueprint` se cruzar sessões |
+| 3. Plano (`writing-plans`, tarefas com tag de lane e nível `C1`…`C5`) | — | inline | sim | sim + ADR; `blueprint` se cruzar sessões |
 | **Gate 1** (spec + plano) | — | — | sim | sim |
-| 4. Execução | inline | `executing-plans` | `subagent-driven-development` | SDD em worktrees (`using-git-worktrees`) |
+| 4. Execução | inline | `executing-plans` | `subagent-driven-development`, despacho via `atlas-dispatch` | SDD em worktrees (`using-git-worktrees`), despacho via `atlas-dispatch` |
 | 5. Revisão | `code-reviewer` | + revisor da linguagem | + revisores das lanes + segurança se gatilho | idem + verificação adversarial |
 | 6. Verificação (`verification-before-completion`) | testes | sim | sim + checklist da lane | sim + `production-audit` se instalado |
 | **Gate 2** (merge/PR) | sim | sim | sim | sim |
@@ -69,7 +69,7 @@ Operação `audit` não tem fases 3, 4 nem Gate 1: vai de 1 direto para a lane A
 
 ## Os dois gates
 
-1. **Gate 1, depois do plano.** Mostre a spec e o plano (tarefas com tag de lane). Não escreva código de implementação até o usuário aprovar.
+1. **Gate 1, depois do plano.** Mostre a spec, o plano (tarefas com tag de lane e nível de complexidade) e a tabela de custo do `atlas-dispatch` (tarefa · tag · nível · modelo · esforço). Não escreva código de implementação até o usuário aprovar.
 2. **Gate 2, antes de integrar.** Mostre o resumo do diff, a evidência de verificação e as mensagens de commit. Não faça merge, push em branch compartilhada nem publicação até o usuário confirmar.
 
 **Entre os gates não se para para perguntar.** Ambiguidade, conflito entre plano e realidade ou defeito do plano viram uma decisão registrada no ledger do plano:
@@ -93,6 +93,14 @@ Cada tarefa do plano recebe uma tag. A tag escolhe quem implementa e quem revisa
 | `[data]` | implementador padrão | `database-reviewer` |
 
 Se a lane da tag não estiver instalada, trate como `[core]` e anote no ledger.
+
+## Modelo e esforço por tarefa
+
+A tag escolhe **quem** implementa e revisa; o nível de complexidade escolhe **com qual modelo e esforço**. Cada tarefa do plano leva os dois: `- [ ] T3 [arch] · C5 — schema de spans`. A pontuação, a tabela nível → modelo/esforço, os pisos por papel e o escalonamento estão no skill `atlas-dispatch`. Regras que valem sempre:
+
+- todo subagente despachado recebe `model` e `effort` explícitos, de haiku a opus;
+- o esforço nunca passa de `high`, e `high` só aparece na complexidade extrema (`C5`);
+- duas falhas na mesma tarefa sobem um nível, com `Ruling:` no ledger.
 
 ## Gatilho de segurança
 
@@ -136,6 +144,8 @@ Spec, plano, ledger e relatório de revisão são arquivos (por padrão em `docs
 - Gate 1 e Gate 2 foram respeitados (Gate 1 só a partir de `standard`)
 - `security-reviewer` rodou se e somente se um gatilho foi tocado
 - toda decisão tomada entre os gates está no ledger
+- toda tarefa do plano tem nível `C1`…`C5`, e todo despacho registrou modelo e esforço no ledger
+- nenhum despacho usou esforço acima de `high`
 
 ## Exemplos
 

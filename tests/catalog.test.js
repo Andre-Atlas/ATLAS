@@ -88,6 +88,7 @@ test('resolveInstall merges modules without duplicates and always adds core', ()
   assert.strictEqual(new Set(ecc).size, ecc.length);
   assert.ok(ecc.includes('click-path-audit'));
   assert.ok(r.agents.atlas.includes('maestro'));
+  assert.ok(r.skills.atlas.includes('atlas-dispatch'));
   assert.deepStrictEqual(r.skills.skills, ['find-skills']);
   assert.ok(ecc.includes('skill-scout'));
 });

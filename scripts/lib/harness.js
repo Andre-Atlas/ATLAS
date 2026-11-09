@@ -42,7 +42,8 @@ function toAntigravityAgent(source, label = '<agente>') {
       continue;
     }
     const [, key, value] = m;
-    if (key === 'color') continue;
+    // Antigravity has no colour or reasoning-effort setting for agents.
+    if (key === 'color' || key === 'effort') continue;
     if (key === 'tools') {
       const names = value.replace(/^\[|\]$/g, '').split(',').map((s) => s.trim().replace(/^["']|["']$/g, ''));
       const tools = [...new Set(names.filter((n) => ANTIGRAVITY_TOOLS[n]).map((n) => ANTIGRAVITY_TOOLS[n]))];

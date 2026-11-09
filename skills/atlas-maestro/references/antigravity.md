@@ -22,7 +22,7 @@ Os skills do ATLAS, do superpowers e do ECC foram escritos pensando no Claude Co
 
 - **Subagente começa sem o histórico da conversa.** Passe no prompt os caminhos da spec, do plano e do ledger em `docs/atlas/<data>-<slug>/`, a tarefa e a tag de lane. É a regra "handoff sem estado oculto" levada a sério.
 - **Subagentes podem abrir subagentes** (até 10 níveis). Mesmo assim, a regência fica na conversa principal: só ela declara a linha ATLAS, guarda os gates e escreve no ledger.
-- **Modelos.** Os agentes instalados já vêm com `pro` (onde o original pedia opus ou sonnet) e `flash` (onde pedia haiku).
+- **Modelos.** Os agentes instalados já vêm com `pro` (onde o original pedia opus ou sonnet) e `flash` (onde pedia haiku). No despacho por tarefa (`atlas-dispatch`), nível `C1` usa `flash` e `C2` a `C5` usam `pro`. O grau de esforço não tem equivalente no Antigravity: ignore-o e anote isso uma vez no ledger.
 - **Permissões herdadas.** Subagentes herdam a política de comandos da conversa principal. Não troque a política para aprovar tudo automaticamente durante um trabalho ATLAS: o Gate 2 depende de você parar antes de push, merge ou deploy.
 
 ## Gates no Antigravity

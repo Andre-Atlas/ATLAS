@@ -21,7 +21,8 @@ Você classifica um pedido e propõe o roteamento seguindo o skill `atlas-maestr
 2. Localize o código afetado com Grep e Glob. Conte arquivos prováveis, procure contratos públicos (rotas HTTP, schemas, exports de pacote) e gatilhos de segurança.
 3. Aplique as tabelas de operação, paradigma e tamanho do `atlas-maestro`. Na dúvida entre dois tamanhos, escolha o maior.
 4. Monte o time: para cada lane ativa, o líder e os revisores dela; sempre `code-reviewer` e o revisor da linguagem detectada; `security-reviewer` se houver gatilho.
-5. Liste as perguntas abertas que a descoberta precisa responder. Não as responda.
+5. Estime a complexidade de cada frente de trabalho (`C1`…`C5`) pelos sinais do skill `atlas-dispatch` e mostre o modelo e o esforço que cada papel do time vai usar. Esforço nunca acima de `high`.
+6. Liste as perguntas abertas que a descoberta precisa responder. Não as responda.
 
 ## Saída (exatamente neste formato)
 
@@ -32,10 +33,13 @@ Por quê:
 - <sinal 1 que definiu o tamanho, com arquivo ou trecho>
 - <sinal 2>
 
-Time:
+Complexidade por frente:
+- <frente> · C<n> — <sinal que definiu o nível>
+
+Time (modelo/esforço pelo atlas-dispatch):
 - Descoberta: <skills e agentes>
-- Implementação: <por tag de lane>
-- Revisão: <agentes>
+- Implementação: <por tag de lane> — <modelo/esforço por nível>
+- Revisão: <agentes> — <modelo/esforço>
 
 Gatilhos de segurança: <nenhum | lista com arquivo>
 Perguntas abertas para a descoberta:

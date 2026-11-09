@@ -44,6 +44,7 @@ function renderBlock(manifest, harness = 'claude-code', { global = false } = {})
     `- Stacks: ${stacks}`,
     `- Manifesto completo: \`${global ? '~/.atlas/atlas.json' : '.atlas/atlas.json'}\``,
     '- Artefatos de trabalho (spec, plano, ledger, revisões): `docs/atlas/` do projeto',
+    '- Subagentes por tarefa: modelo (haiku a opus) e esforço pela complexidade, via `atlas-dispatch`; esforço máximo `high`',
     ...notes,
     '',
     'Este bloco é gerado pelo instalador do ATLAS. Edite fora dos marcadores.',

@@ -11,6 +11,7 @@ test('creates the block in an empty file', () => {
   assert.ok(out.startsWith(BEGIN));
   assert.ok(out.trimEnd().endsWith(END));
   assert.ok(out.includes('`atlas-maestro`'));
+  assert.ok(out.includes('`atlas-dispatch`'));
 });
 
 test('appends after existing content without touching it', () => {

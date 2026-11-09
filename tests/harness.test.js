@@ -32,6 +32,7 @@ test('maps haiku to flash, accepts list syntax and rejects missing frontmatter',
   assert.ok(out.includes('tools: [view_file, write_to_file]'));
   assert.ok(out.includes('model: flash'));
   assert.throws(() => toAntigravityAgent('sem frontmatter'), /sem frontmatter/);
+  assert.ok(!toAntigravityAgent('---\nname: x\nmodel: opus\neffort: high\n---\nb\n').includes('effort'));
 });
 
 test('harness table knows where each harness reads agents and instructions', () => {

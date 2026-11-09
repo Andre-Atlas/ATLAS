@@ -87,11 +87,14 @@ ATLAS · feature · design+arquitetura · standard → pesquisa, descoberta, pla
 
 A partir daí rodam só as fases do tamanho declarado. Há dois gates: **Gate 1** (aprovar spec e plano) e **Gate 2** (aprovar a integração). Entre eles o trabalho segue sem perguntas, e cada decisão tomada fica registrada no ledger. Detalhes em [skills/atlas-maestro/SKILL.md](skills/atlas-maestro/SKILL.md).
 
+Cada tarefa do plano recebe também um nível de complexidade (`C1` a `C5`). Ao despachar um subagente, o maestro escolhe o modelo e o esforço por esse nível, de `haiku/low` em tarefas mecânicas a `opus/high` nas extremas; o esforço nunca passa de `high`. A tabela de custo aparece no Gate 1. Detalhes em [skills/atlas-dispatch/SKILL.md](skills/atlas-dispatch/SKILL.md).
+
 ## O que o ATLAS contém
 
 | Caminho | Conteúdo |
 |---|---|
 | `skills/atlas-maestro` | regência: classificação, fases, gates, precedência entre superpowers e ECC |
+| `skills/atlas-dispatch` | modelo e esforço por complexidade de tarefa (`routing.json`) |
 | `skills/atlas-lane-*` | lanes Design, Arquitetura e Auditoria |
 | `agents/` | `maestro` (classificador), `design-director`, `audit-lead` |
 | `catalog/sources.json` | fontes e commits fixados |

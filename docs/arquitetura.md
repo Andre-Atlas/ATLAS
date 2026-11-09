@@ -151,6 +151,8 @@ Arquitetura e planejamento já têm líderes no ECC (`architect`, `planner`), en
 
 **Roteamento de modelo** (padrão do `/model-route` do ECC): opus para maestro, planner, architect, audit-lead e verificador adversarial; sonnet para implementação e revisão; haiku para tarefas mecânicas (renomear, formatar, atualizar docs).
 
+**Atualização (09/11/2026): roteamento por complexidade da tarefa.** O modelo fixo de cada agente passou a ser só o padrão. Cada tarefa do plano recebe um nível `C1`…`C5`, e a sessão principal (o orquestrador) despacha cada subagente com modelo e esforço escolhidos pelo nível e pelo papel: `C1` haiku/low, `C2` sonnet/low, `C3` sonnet/medium, `C4` opus/medium, `C5` opus/high. O esforço nunca passa de `high`. Revisores têm piso `C2`; segurança, verificador adversarial, `audit-lead` e o classificador `maestro` têm piso `C4`; exploração tem teto `C2`. Duas falhas na mesma tarefa sobem um nível. A tabela fica em `skills/atlas-dispatch/routing.json` e é validada por `tests/routing.test.js`.
+
 ---
 
 ## 7. Onde isso vive e como é instalado

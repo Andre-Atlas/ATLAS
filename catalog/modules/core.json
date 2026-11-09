@@ -2,7 +2,8 @@
   "description": "Núcleo sempre instalado: maestro, espinha do superpowers e especialistas transversais do ECC.",
   "skills": {
     "atlas": [
-      "atlas-maestro"
+      "atlas-maestro",
+      "atlas-dispatch"
     ],
     "superpowers": [
       "brainstorming",
