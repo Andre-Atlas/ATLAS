@@ -30,8 +30,13 @@ function fetchPinned(source) {
   const git = (...a) => execFileSync('git', a, { cwd: dir, stdio: ['ignore', 'ignore', 'pipe'] });
   git('init', '-q');
   git('remote', 'add', 'origin', `https://github.com/${source.repo}.git`);
-  git('fetch', '-q', '--depth', '1', 'origin', source.ref);
-  git('checkout', '-q', 'FETCH_HEAD');
+  try {
+    git('fetch', '-q', '--depth', '1', 'origin', source.ref);
+    git('checkout', '-q', 'FETCH_HEAD');
+  } catch {
+    git('fetch', '-q', 'origin');
+    git('checkout', '-q', source.ref);
+  }
   return dir;
 }
 
