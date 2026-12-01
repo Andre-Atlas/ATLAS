@@ -1,6 +1,6 @@
 ---
 name: atlas-lane-architecture
-description: Lane de Arquitetura do ATLAS. Define como decisões estruturais são exploradas, registradas em ADR, transformadas em contratos verificáveis e revisadas. Use quando o maestro ativar o paradigma arquitetura, quando houver nova dependência externa, API pública, mudança de schema, ou uma tarefa com a tag [arch].
+description: Lane Arquitetura do ATLAS. Explora alternativas, registra ADR, define contratos verificáveis e coordena revisão estrutural para tarefas [arch].
 ---
 
 # Lane Arquitetura

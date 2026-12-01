@@ -1,0 +1,4 @@
+{
+  "description": "Experiências web visuais completas: Design 2D + 3D + Motion/HyperFrames + Arquitetura + Auditoria + React.",
+  "modules": ["core", "lane-design", "lane-design-3d", "lane-motion", "lane-architecture", "lane-audit", "stack-react"]
+}

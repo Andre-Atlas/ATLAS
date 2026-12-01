@@ -1,10 +1,10 @@
 # ATLAS
 
-Infraestrutura de orquestração de agentes e skills para desenvolver outros projetos de software. O ATLAS não substitui o [superpowers](https://github.com/Andre-Atlas/superpowers) nem o [ECC](https://github.com/Andre-Atlas/ECC): usa os dois como bibliotecas somente leitura, em commits fixados, e acrescenta só o que falta para reger o trabalho.
+Infraestrutura de orquestração de agentes e skills para desenvolver outros projetos de software. O ATLAS não substitui o [superpowers](https://github.com/obra/superpowers) nem o [ECC](https://github.com/affaan-m/ECC): usa os dois — além de bibliotecas curadas de design 2D/3D/motion — como dependências somente leitura, em commits fixados, e acrescenta só o que falta para reger o trabalho com economia de tokens.
 
 - **superpowers** é a espinha do fluxo: descoberta, plano, execução com subagentes, verificação, finalização.
-- **ECC** é o catálogo de especialistas: agentes e skills por paradigma e por linguagem.
-- **ATLAS** é a regência: o `atlas-maestro` classifica cada pedido, escolhe as fases e as lanes, monta o time e guarda os dois gates humanos.
+- **ECC** é o catálogo de especialistas: agentes, skills por paradigma/linguagem e gestão de contexto (`strategic-compact`, `context-budget`).
+- **ATLAS** é a regência: o `atlas-maestro` classifica cada pedido, escolhe as fases, lanes e orquestradores nativos (Antigravity/Gemini/Claude), aplica o handoff *Pointer-First* e guarda os dois gates humanos.
 
 A arquitetura completa e as decisões tomadas estão em [docs/arquitetura.md](docs/arquitetura.md).
 
@@ -21,7 +21,7 @@ npx github:Andre-Atlas/ATLAS update                    # reinstala nas versões 
 npx github:Andre-Atlas/ATLAS list                      # instalado e catálogo
 ```
 
-Sem `--agent`, o `init` detecta os agentes pelo projeto (`.claude/`, `CLAUDE.md`, `.agents/agents/`) e depois pela pasta home (`~/.claude`, `~/.gemini/antigravity`). Os outros comandos usam os agentes gravados no manifesto. Todos aceitam `--target <dir>` e `--dry-run`.
+Sem `--agent`, o `init` detecta os agentes pelo projeto (`.claude/`, `CLAUDE.md`, `.agents/agents/`, `.gemini/agents/`, `GEMINI.md`) e depois pela pasta home (`~/.claude`, `~/.gemini/antigravity`, `~/.gemini/settings.json`). Os outros comandos usam os agentes gravados no manifesto. Todos aceitam `--target <dir>` e `--dry-run`.
 
 ### Instalação global (todos os projetos)
 
@@ -29,14 +29,14 @@ Sem `--agent`, o `init` detecta os agentes pelo projeto (`.claude/`, `CLAUDE.md`
 npx github:Andre-Atlas/ATLAS init --global --profile web --agent claude-code,antigravity
 ```
 
-Com `-g`/`--global` o ATLAS vai para a pasta home e passa a valer em qualquer projeto aberto no Claude Code ou no Antigravity, sem instalar nada no repositório:
+Com `-g`/`--global` o ATLAS vai para a pasta home e passa a valer em qualquer projeto aberto no Claude Code, Antigravity ou Gemini CLI, sem instalar nada no repositório:
 
-| | Claude Code | Antigravity |
-|---|---|---|
-| Skills | `~/.claude/skills/` | `~/.gemini/antigravity/skills/` |
-| Agentes | `~/.claude/agents/` | `~/.gemini/config/agents/` |
-| Bloco ATLAS | `~/.claude/CLAUDE.md` | `~/.gemini/AGENTS.md` |
-| Manifesto | `~/.atlas/atlas.json` | `~/.atlas/atlas.json` |
+| | Claude Code | Antigravity | Gemini CLI |
+|---|---|---|---|
+| Skills | `~/.claude/skills/` | `~/.gemini/config/skills/` | `~/.gemini/skills/` |
+| Agentes | `~/.claude/agents/` | `~/.gemini/config/agents/` | `~/.gemini/agents/` |
+| Bloco ATLAS | `~/.claude/CLAUDE.md` | `~/.gemini/AGENTS.md` | `~/.gemini/GEMINI.md` |
+| Manifesto | `~/.atlas/atlas.json` | `~/.atlas/atlas.json` | `~/.atlas/atlas.json` |
 
 `add`, `remove`, `update` e `list` aceitam `--global` do mesmo jeito. Um projeto com instalação própria (`.atlas/atlas.json`) usa a dele no lugar da global, o que serve para fixar um perfil diferente por projeto. Os artefatos de trabalho (spec, plano, ledger) continuam em `docs/atlas/` de cada projeto.
 
@@ -57,25 +57,27 @@ O instalador:
 
 Rodar de novo atualiza tudo no lugar. Use `--dry-run` para ver o que seria feito.
 
-### Google Antigravity
+### Google Antigravity e Gemini CLI
 
 ```bash
 npx github:Andre-Atlas/ATLAS init --profile web --agent antigravity
+npx github:Andre-Atlas/ATLAS init --profile creative --agent gemini-cli
 ```
 
-Com `--agent antigravity` (ou `antigravity-cli`) as skills vão para `.agents/skills/`, os agentes para `.agents/agents/` com as ferramentas e o modelo traduzidos, e o bloco ATLAS para o `AGENTS.md`. O guia completo, com o mapa de conceitos e a configuração dos gates, está em [docs/antigravity.md](docs/antigravity.md).
+Com `--agent antigravity` (ou `antigravity-cli`) as skills vão para `.agents/skills/`, os agentes para `.agents/agents/` com as ferramentas e o modelo traduzidos, e o bloco ATLAS para o `AGENTS.md`. Com `--agent gemini-cli`, os agentes vão para `.gemini/agents/` e o bloco para `GEMINI.md`. O guia completo, com o mapa de conceitos, os orquestradores nativos (`/plan`, `/grill-me`, `/boost`, `/swarm`, `/run-workflow`, `/teamwork`) e a configuração dos gates, está em [docs/antigravity.md](docs/antigravity.md).
 
 ### Perfis
 
 | Perfil | Módulos |
 |---|---|
-| `minimal` | núcleo |
-| `web` | núcleo + Design + Arquitetura + Auditoria + React |
+| `minimal` | núcleo (inclui `strategic-compact` e `context-budget`) |
+| `web` | núcleo + Design 2D (`taste-skill`, `hairline`, `ui-canvas`) + Arquitetura + Auditoria + React |
+| `creative` | `web` + Design 3D (`img2threejs`, Three.js/R3F/Blender) + Motion (`hyperframes`, GSAP) |
 | `fullstack` | `web` + backend Node |
 | `backend` | núcleo + Arquitetura + Auditoria + Node |
 | `python` | núcleo + Arquitetura + Auditoria + Python |
 
-Some módulos extras com `--with lane-audit,stack-node`. Os módulos estão em [catalog/modules](catalog/modules).
+Some módulos extras com `--with lane-audit,lane-design-3d,lane-motion,stack-node`. Os módulos estão em [catalog/modules](catalog/modules).
 
 ## Como o fluxo funciona no projeto
 
@@ -91,20 +93,19 @@ A partir daí rodam só as fases do tamanho declarado. Há dois gates: **Gate 1*
 
 | Caminho | Conteúdo |
 |---|---|
-| `skills/atlas-maestro` | regência: classificação, fases, gates, precedência entre superpowers e ECC |
-| `skills/atlas-lane-*` | lanes Design, Arquitetura e Auditoria |
-| `agents/` | `maestro` (classificador), `design-director`, `audit-lead` |
-| `catalog/sources.json` | fontes e commits fixados |
+| `skills/atlas-maestro` | regência: classificação, fases, gates, orquestradores nativos e economia de tokens |
+| `skills/atlas-lane-*` | lanes Design 2D, Design 3D, Motion/HyperFrames, Arquitetura e Auditoria |
+| `agents/` | `maestro` (classificador), `design-director` (2D/3D/motion), `audit-lead` |
+| `catalog/sources.json` | fontes externas e commits SHA fixados |
 | `catalog/modules/` | o que cada módulo instala |
-| `profiles/` | combinações de módulos |
-| `scripts/atlas-install.js` | instalador |
+| `profiles/` | combinações de módulos (`minimal`, `web`, `creative`, `fullstack`, `backend`, `python`) |
+| `scripts/atlas-install.js` | instalador (`skills@1.9.1` + adaptadores de harness) |
 
-## Atualizar ECC ou superpowers
+## Atualizar fontes externas
 
-1. Sincronize o fork com o upstream no GitHub.
-2. Troque o `ref` em `catalog/sources.json` pelo novo commit.
-3. Rode os testes com as cópias locais (abaixo). Se algum skill ou agente referenciado sumiu ou mudou de nome, o teste aponta.
-4. Rode o instalador de novo nos projetos.
+1. Troque o `ref` em `catalog/sources.json` pelo novo commit SHA de 40 caracteres do upstream.
+2. Rode os testes com as cópias locais (abaixo). Se algum skill ou agente referenciado sumiu ou mudou de nome, o teste aponta.
+3. Rode `ATLAS update` nos projetos.
 
 ### Skills fora do catálogo
 

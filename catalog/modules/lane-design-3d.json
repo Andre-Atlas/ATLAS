@@ -1,0 +1,20 @@
+{
+  "description": "Lane Design 3D: modelagem procedural (img2threejs), Three.js/R3F/WebGL, Blender pipeline, Spline e WebXR.",
+  "lane": "design-3d",
+  "skills": {
+    "atlas": ["atlas-lane-design-3d"],
+    "ecc": ["blender-motion-state-inspection"],
+    "img2threejs": ["img2threejs"],
+    "claude-design-skills": [
+      "threejs-webgl",
+      "react-three-fiber",
+      "web3d-integration-patterns",
+      "blender-web-pipeline",
+      "spline-interactive",
+      "lightweight-3d-effects",
+      "babylonjs-engine",
+      "aframe-webxr"
+    ]
+  },
+  "agents": { "atlas": ["design-director"], "ecc": ["performance-optimizer", "a11y-architect"] }
+}

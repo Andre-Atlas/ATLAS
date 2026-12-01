@@ -20,13 +20,15 @@ function detectHarnesses(target, home = os.homedir()) {
   const has = (...p) => fs.existsSync(path.join(...p));
   const found = new Set();
   if (has(target, '.claude') || has(target, 'CLAUDE.md')) found.add('claude-code');
-  // In the home folder (global install) ~/.gemini is Antigravity's own folder.
-  if (has(target, '.gemini', 'antigravity') || has(target, '.gemini', 'config')) found.add('antigravity');
-  if (has(target, '.agents', 'agents') || has(target, 'GEMINI.md')) found.add('antigravity');
+  // In the home folder (global install) ~/.gemini/antigravity and ~/.gemini/config are Antigravity's folders.
+  const hasProjectAg = has(target, '.gemini', 'antigravity') || has(target, '.gemini', 'config') || has(target, '.agents', 'agents');
+  if (hasProjectAg) found.add('antigravity');
+  if (has(target, '.gemini', 'agents') || (has(target, 'GEMINI.md') && !hasProjectAg)) found.add('gemini-cli');
   if (!found.size) {
     if (has(home, '.claude')) found.add('claude-code');
     if (has(home, '.gemini', 'antigravity') || has(home, '.gemini', 'config')) found.add('antigravity');
     else if (has(home, '.gemini', 'antigravity-cli')) found.add('antigravity-cli');
+    else if (has(home, '.gemini', 'agents') || has(home, '.gemini', 'settings.json')) found.add('gemini-cli');
   }
   return [...found].filter((h) => HARNESSES[h]);
 }

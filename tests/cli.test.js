@@ -38,13 +38,19 @@ test('detects harnesses from the project first, then from home', () => {
   const home = tmp('atlas-home-');
   const proj = tmp('atlas-proj-');
   assert.deepStrictEqual(detectHarnesses(proj, home), []);
+  fs.mkdirSync(path.join(home, '.gemini', 'settings.json'), { recursive: true });
+  fs.rmSync(path.join(home, '.gemini', 'settings.json'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.gemini', 'settings.json'), '{}');
+  assert.deepStrictEqual(detectHarnesses(proj, home), ['gemini-cli']);
   fs.mkdirSync(path.join(home, '.gemini', 'antigravity-cli'), { recursive: true });
   assert.deepStrictEqual(detectHarnesses(proj, home), ['antigravity-cli']);
   fs.mkdirSync(path.join(home, '.gemini', 'antigravity'), { recursive: true });
   fs.mkdirSync(path.join(home, '.claude'));
   assert.deepStrictEqual(detectHarnesses(proj, home), ['claude-code', 'antigravity']);
+  fs.writeFileSync(path.join(proj, 'GEMINI.md'), '');
+  assert.deepStrictEqual(detectHarnesses(proj, home), ['gemini-cli']);
   fs.writeFileSync(path.join(proj, 'CLAUDE.md'), '');
-  assert.deepStrictEqual(detectHarnesses(proj, home), ['claude-code']);
+  assert.deepStrictEqual(detectHarnesses(proj, home), ['claude-code', 'gemini-cli']);
 });
 
 test('planModules keeps the profile when possible and falls back to minimal', () => {

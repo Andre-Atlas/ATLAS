@@ -31,10 +31,13 @@ test('replaces an existing block in place and is idempotent', () => {
   assert.strictEqual(upsertBlock(first, renderBlock({ ...manifest, lanes: [] })), first);
 });
 
-test('adds Antigravity notes only for Antigravity', () => {
+test('adds Antigravity and Gemini CLI notes only for their harnesses', () => {
   assert.ok(!renderBlock(manifest).includes('invoke_subagent'));
   assert.ok(renderBlock(manifest, 'antigravity').includes('invoke_subagent'));
+  assert.ok(renderBlock(manifest, 'antigravity').includes('/swarm'));
   assert.ok(renderBlock(manifest, 'antigravity-cli').includes('references/antigravity.md'));
+  assert.ok(renderBlock(manifest, 'gemini-cli').includes('enter_plan_mode'));
+  assert.ok(!renderBlock(manifest, 'gemini-cli').includes('invoke_subagent'));
 });
 
 test('global block points at the home manifest', () => {

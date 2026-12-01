@@ -103,16 +103,21 @@ Regras do fluxo:
 
 Cada lane define: quem consulta na descoberta, quem implementa, quem revisa, e qual o critério de pronto.
 
-### Design (UI/UX)
-- **Descoberta:** `frontend-design-direction`, `design-system` (extrai tokens e audita consistência), `brand-discovery`
-- **Implementa:** agente de linguagem/framework (`react-*`, `vue-*`, `swiftui-patterns`, `liquid-glass-design`) seguindo `make-interfaces-feel-better`
-- **Revisa:** `a11y-architect` + `frontend-a11y`, `react-reviewer`/`vue-reviewer`, `click-path-audit`
-- **Pronto quando:** tokens respeitados, WCAG 2.2 AA, screenshot de cada estado anexado
+### Design 2D (UI/UX)
+- **Descoberta:** `design-taste-frontend` (Taste Skill), `frontend-design-direction`, `design-system`, `brand-discovery`, `ui-canvas`
+- **Implementa:** `better-layout`, `better-typography`, `better-colors`, `vercel-composition-patterns`, `build-design`, `make-interfaces-feel-better`, `hairline-create`/`hairline-adopt`, `canvas-design`, `pixijs-2d`, `rive-interactive`
+- **Revisa:** `design-director`, `interface-review`, `web-design-guidelines`, `a11y-architect` + `frontend-a11y`, `click-path-audit`
+- **Pronto quando:** tokens respeitados, WCAG 2.2 AA, screenshot desktop+mobile anexado
 
-### Animação (motion e vídeo)
+### Design 3D (Modelagem e Arquitetura Espacial)
+- **Descoberta:** `design-director` (câmera, iluminação, materiais PBR, orçamento de GPU e fallback)
+- **Implementa:** `img2threejs` (procedural *token-efficient*), `react-three-fiber`, `threejs-webgl`, `web3d-integration-patterns`, `blender-web-pipeline`, `blender-motion-state-inspection`, `spline-interactive`, `lightweight-3d-effects`, `babylonjs-engine`, `aframe-webxr`
+- **Revisa:** `design-director`, `performance-optimizer` (60 fps, lazy-load, `dispose()`), `a11y-architect`
+
+### Animação (Motion e Vídeo HyperFrames)
 - **Descoberta:** `motion-foundations` (tokens, springs, reduced-motion) sempre primeiro
-- **Implementa:** `motion-patterns`, `motion-advanced`; vídeo com `remotion-video-creation` ou `manim-video`
-- **Revisa:** `performance-optimizer` (60 fps, layout thrash, bundle), `a11y-architect` (`prefers-reduced-motion`)
+- **Implementa:** `better-motion`, `motion-patterns`, `motion-advanced`, `gsap-scrolltrigger`, `vercel-react-view-transitions`; vídeo HTML frame-a-frame com `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `style-sampling`, `figma`, `taste`/`taste-application` (ou `remotion-video-creation`/`manim-video`)
+- **Revisa:** `performance-optimizer` (60 fps, layout thrash, bundle), `a11y-architect` (`prefers-reduced-motion`), `npx hyperframes check --json`
 - **Pronto quando:** sem jank no perfil, reduced-motion testado, SSR seguro
 
 ### Arquitetura

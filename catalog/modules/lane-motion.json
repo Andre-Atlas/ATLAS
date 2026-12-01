@@ -1,0 +1,29 @@
+{
+  "description": "Lane Motion: animação 2D/3D, GSAP e composição/vídeo HTML com HyperFrames.",
+  "lane": "motion",
+  "skills": {
+    "atlas": ["atlas-lane-motion"],
+    "ecc": [
+      "motion-foundations",
+      "motion-patterns",
+      "motion-advanced",
+      "remotion-video-creation",
+      "manim-video",
+      "taste",
+      "taste-distillation",
+      "taste-application"
+    ],
+    "hyperframes": [
+      "hyperframes",
+      "hyperframes-cli",
+      "hyperframes-registry",
+      "style-sampling",
+      "figma",
+      "media-use",
+      "slideshow"
+    ],
+    "jakubkrehel-skills": ["better-motion"],
+    "claude-design-skills": ["gsap-scrolltrigger"]
+  },
+  "agents": { "atlas": ["design-director"], "ecc": ["performance-optimizer", "a11y-architect"] }
+}

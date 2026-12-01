@@ -5,7 +5,7 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const SKILLS_CLI = 'skills@1.7.2';
+const SKILLS_CLI = 'skills@1.9.1';
 
 /**
  * Where each source is read from. A local override (a checkout on disk) wins;
