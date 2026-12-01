@@ -1,19 +1,59 @@
 {
   "superpowers": {
-    "repo": "Andre-Atlas/superpowers",
-    "ref": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+    "repo": "obra/superpowers",
+    "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
     "skillsDir": "skills"
   },
   "ecc": {
-    "repo": "Andre-Atlas/ECC",
-    "ref": "76aaa77df6adc5b889e689007bf99b9a4f74af34",
+    "repo": "affaan-m/ECC",
+    "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
     "skillsDir": "skills",
     "agentsDir": "agents"
   },
   "skills": {
-    "repo": "Andre-Atlas/skills",
-    "ref": "13e4063a1cf913f5606d57d42ab83a86f5001e04",
+    "repo": "vercel-labs/skills",
+    "ref": "e7fd0e9e52f029fe87729d8185cb8caf7049f678",
     "skillsDir": "skills"
+  },
+  "taste-skill": {
+    "repo": "Leonxlnx/taste-skill",
+    "ref": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "skillsDir": "skills"
+  },
+  "hairline": {
+    "repo": "lucasmarkes/hairline",
+    "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+    "skillsDir": "skills"
+  },
+  "hyperframes": {
+    "repo": "heygen-com/hyperframes",
+    "ref": "e023664321483be50540828a5fe0ac72e32301c9",
+    "skillsDir": "skills"
+  },
+  "img2threejs": {
+    "repo": "img2threejs/img2threejs",
+    "ref": "0c0c49bc168e648dbaf9c8c080474de0b3a941b6",
+    "skillsDir": "."
+  },
+  "anthropic-skills": {
+    "repo": "anthropics/skills",
+    "ref": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "skillsDir": "skills"
+  },
+  "vercel-agent-skills": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "skillsDir": "skills"
+  },
+  "jakubkrehel-skills": {
+    "repo": "jakubkrehel/skills",
+    "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+    "skillsDir": "skills"
+  },
+  "claude-design-skills": {
+    "repo": "freshtechbro/claudedesignskills",
+    "ref": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+    "skillsDir": ".claude/skills"
   },
   "atlas": {
     "repo": "Andre-Atlas/ATLAS",

@@ -1,6 +1,6 @@
 ---
 name: atlas-lane-audit
-description: Lane de Auditoria do ATLAS. Monta um time paralelo de auditores (produção, segurança, falhas silenciosas, performance, testes), consolida e verifica os achados e entrega um relatório priorizado que vira backlog de correções. Use na operação audit, antes de lançamentos, ou quando o maestro ativar o paradigma auditoria.
+description: Lane Auditoria do ATLAS. Coordena auditores paralelos (produção, segurança, falhas, performance, testes), verifica achados e gera backlog sem editar código.
 ---
 
 # Lane Auditoria
@@ -30,7 +30,7 @@ Declare o alvo (repositório inteiro, um diretório ou um diff) e as dimensões 
 
 ### 2. Rodar em paralelo
 
-Despache uma auditoria por dimensão ao mesmo tempo (`dispatching-parallel-agents`). Cada auditor devolve achados neste formato:
+Despache uma auditoria por dimensão ao mesmo tempo (`dispatching-parallel-agents`, ou `/swarm` / `/run-workflow` no Antigravity com saída compacta). Cada auditor devolve achados neste formato:
 
 ```
 <SEVERIDADE> <dimensão> — <título>

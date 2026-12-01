@@ -3,33 +3,46 @@
 const BEGIN = '<!-- ATLAS:BEGIN -->';
 const END = '<!-- ATLAS:END -->';
 
-// Extra lines for harnesses whose tools differ from Claude Code's.
 function antigravityNotes(global) {
+  const agentsDir = global ? '~/.gemini/config/agents/' : '.agents/agents/';
   return [
     '',
-    'No Antigravity: delegar a um agente é `invoke_subagent` com o nome do agente de',
-    `\`${global ? '~/.gemini/config/agents/' : '.agents/agents/'}\`; a lista de tarefas é um artefato do tipo task. A tradução completa`,
-    'das ferramentas citadas pelos skills está em `references/antigravity.md`, dentro do',
-    'skill `atlas-maestro`. Os dois gates continuam valendo: pare e peça aprovação.',
+    `No Antigravity: delegue via \`invoke_subagent\` (${agentsDir}) ou orquestradores nativos`,
+    '(\`/plan\`, \`/grill-me\`, \`/boost\`, \`/swarm\`, \`/run-workflow\`, \`/teamwork\`).',
+    'Tradução de ferramentas e matriz de orquestração em `references/antigravity.md` (`atlas-maestro`).',
+    'Economia de tokens: handoff Pointer-First (`arquivo#Lx-Ly`) e `strategic-compact`. Gates 1 e 2 obrigatórios.',
   ];
 }
-const HARNESS_NOTES = { antigravity: antigravityNotes, 'antigravity-cli': antigravityNotes };
+
+function geminiCliNotes(global) {
+  const agentsDir = global ? '~/.gemini/agents/' : '.gemini/agents/';
+  return [
+    '',
+    `No Gemini CLI: delegue via \`@<agente>\` (${agentsDir}) e use \`enter_plan_mode\` para o Gate 1.`,
+    'Tradução de ferramentas e handoff Pointer-First em `references/antigravity.md` (`atlas-maestro`).',
+    'Gates 1 e 2 obrigatórios.',
+  ];
+}
+
+const HARNESS_NOTES = {
+  antigravity: antigravityNotes,
+  'antigravity-cli': antigravityNotes,
+  'gemini-cli': geminiCliNotes,
+};
 
 function renderBlock(manifest, harness = 'claude-code', { global = false } = {}) {
   const notes = HARNESS_NOTES[harness] ? HARNESS_NOTES[harness](global) : [];
   const intro = global
     ? [
       'O ATLAS está instalado globalmente e vale em todos os projetos. Em todo pedido que vá',
-      'produzir ou alterar código, design, arquitetura ou um relatório de auditoria, carregue',
-      'primeiro o skill `atlas-maestro` e siga o fluxo dele: declarar a linha de classificação,',
-      'rodar as fases do tamanho declarado e respeitar os dois gates (spec + plano, e integração).',
-      'Se o projeto tiver o próprio `.atlas/atlas.json`, a instalação do projeto vale no lugar desta.',
+      'produzir ou alterar código, design, arquitetura ou auditoria, carregue primeiro o skill',
+      '`atlas-maestro`: declare a linha de classificação, rode as fases do tamanho e respeite os dois gates.',
+      'Se o projeto tiver `.atlas/atlas.json`, a instalação local vale no lugar desta.',
     ]
     : [
       'Este projeto usa o ATLAS. Em todo pedido que vá produzir ou alterar código, design,',
-      'arquitetura ou um relatório de auditoria, carregue primeiro o skill `atlas-maestro`',
-      'e siga o fluxo dele: declarar a linha de classificação, rodar as fases do tamanho',
-      'declarado e respeitar os dois gates (spec + plano, e integração).',
+      'arquitetura ou auditoria, carregue primeiro o skill `atlas-maestro`: declare a linha de',
+      'classificação, rode as fases do tamanho e respeite os dois gates (spec + plano, e integração).',
     ];
   const lanes = manifest.lanes.length ? manifest.lanes.join(', ') : 'nenhuma (só o núcleo)';
   const stacks = manifest.stacks.length ? manifest.stacks.join(', ') : 'nenhuma';
@@ -42,8 +55,7 @@ function renderBlock(manifest, harness = 'claude-code', { global = false } = {})
     `- Perfil: \`${manifest.profile}\``,
     `- Lanes instaladas: ${lanes}`,
     `- Stacks: ${stacks}`,
-    `- Manifesto completo: \`${global ? '~/.atlas/atlas.json' : '.atlas/atlas.json'}\``,
-    '- Artefatos de trabalho (spec, plano, ledger, revisões): `docs/atlas/` do projeto',
+    `- Manifesto: \`${global ? '~/.atlas/atlas.json' : '.atlas/atlas.json'}\` · Artefatos: \`docs/atlas/\``,
     ...notes,
     '',
     'Este bloco é gerado pelo instalador do ATLAS. Edite fora dos marcadores.',

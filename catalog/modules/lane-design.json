@@ -1,9 +1,35 @@
 {
-  "description": "Lane Design: direção visual, design system, acessibilidade.",
+  "description": "Lane Design 2D: direção anti-slop (taste-skill), hairline, layout/tipografia/cores, ui-canvas, acessibilidade.",
   "lane": "design",
   "skills": {
     "atlas": ["atlas-lane-design"],
-    "ecc": ["frontend-design-direction", "design-system", "make-interfaces-feel-better", "brand-discovery", "frontend-a11y", "accessibility", "click-path-audit"]
+    "ecc": [
+      "frontend-design-direction",
+      "design-system",
+      "ui-canvas",
+      "make-interfaces-feel-better",
+      "liquid-glass-design",
+      "brand-discovery",
+      "frontend-a11y",
+      "accessibility",
+      "click-path-audit"
+    ],
+    "taste-skill": ["design-taste-frontend"],
+    "hairline": ["hairline-create", "hairline-adopt"],
+    "anthropic-skills": ["frontend-design", "canvas-design"],
+    "vercel-agent-skills": [
+      "web-design-guidelines",
+      "vercel-composition-patterns",
+      "vercel-react-view-transitions"
+    ],
+    "jakubkrehel-skills": [
+      "better-layout",
+      "better-typography",
+      "better-colors",
+      "build-design",
+      "interface-review"
+    ],
+    "claude-design-skills": ["pixijs-2d", "rive-interactive"]
   },
   "agents": { "atlas": ["design-director"], "ecc": ["a11y-architect"] }
 }

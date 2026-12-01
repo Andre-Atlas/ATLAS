@@ -23,8 +23,12 @@ jobs:
             mkdir -p "../src-${name}" && cd "../src-${name}"
             git init -q
             git remote add origin "https://github.com/${repo}.git"
-            git fetch -q --depth 1 origin "$ref"
-            git checkout -q FETCH_HEAD
+            if git fetch -q --depth 1 origin "$ref" 2>/dev/null; then
+              git checkout -q FETCH_HEAD
+            else
+              git fetch -q origin
+              git checkout -q "$ref"
+            fi
             cd - > /dev/null
           done
 

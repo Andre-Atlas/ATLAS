@@ -28,7 +28,9 @@
       "git-workflow",
       "security-review",
       "coding-standards",
-      "skill-scout"
+      "skill-scout",
+      "strategic-compact",
+      "context-budget"
     ],
     "skills": [
       "find-skills"

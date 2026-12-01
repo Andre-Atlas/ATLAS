@@ -5,7 +5,7 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const SKILLS_CLI = 'skills@1.7.2';
+const SKILLS_CLI = 'skills@1.9.1';
 
 /**
  * Where each source is read from. A local override (a checkout on disk) wins;
@@ -30,8 +30,13 @@ function fetchPinned(source) {
   const git = (...a) => execFileSync('git', a, { cwd: dir, stdio: ['ignore', 'ignore', 'pipe'] });
   git('init', '-q');
   git('remote', 'add', 'origin', `https://github.com/${source.repo}.git`);
-  git('fetch', '-q', '--depth', '1', 'origin', source.ref);
-  git('checkout', '-q', 'FETCH_HEAD');
+  try {
+    git('fetch', '-q', '--depth', '1', 'origin', source.ref);
+    git('checkout', '-q', 'FETCH_HEAD');
+  } catch {
+    git('fetch', '-q', 'origin');
+    git('checkout', '-q', source.ref);
+  }
   return dir;
 }
 

@@ -156,9 +156,11 @@ O agente abre um `invoke_subagent` por dimensão em paralelo (produção, segura
 | Tag no plano | Implementa (`invoke_subagent`) | Revisa (`invoke_subagent`) |
 |---|---|---|
 | `[core]` | `self` com `test-driven-development`, ou `tdd-guide` | `code-reviewer` + revisor da linguagem |
-| `[design]` | `self` com `atlas-lane-design` | `design-director` + `a11y-architect` |
+| `[design]` | `self` com `atlas-lane-design` (`taste-skill`, `hairline`, `ui-canvas`) | `design-director` + `a11y-architect` |
+| `[design-3d]` | `self` com `atlas-lane-design-3d` (`img2threejs`, R3F/WebGL/Blender) | `design-director` + `performance-optimizer` + `a11y-architect` |
+| `[motion]` | `self` com `atlas-lane-motion` (`hyperframes`, `motion-foundations`, GSAP) | `design-director` + `performance-optimizer` + `a11y-architect` |
 | `[arch]` | `self` com `atlas-lane-architecture` | `architect` + `type-design-analyzer` |
-| `[audit]` | — | `audit-lead` |
+| `[audit]` | — | `audit-lead` (ou `/swarm` / `/run-workflow`) |
 | `[data]` | `self` | `database-reviewer` |
 
 `security-reviewer` entra sempre que o diff toca autenticação, entrada do usuário, banco, arquivos, APIs externas, criptografia ou segredos.
@@ -171,13 +173,12 @@ Subagentes do Antigravity começam sem o histórico da conversa, e conversas nov
 /atlas-maestro Retome o trabalho de docs/atlas/2026-10-27-assinaturas/ a partir do ledger.
 ```
 
-## 6. Diferenças e limites conhecidos
+## 6. Orquestradores nativos, economia de tokens e Gemini CLI
 
-- **Os skills do superpowers e do ECC citam ferramentas do Claude Code.** O agente traduz usando `references/antigravity.md` (instalado dentro do `atlas-maestro`). Se ele tentar chamar `Task` ou `TodoWrite`, lembre-o desse arquivo.
-- **A regência fica na conversa principal.** O Antigravity permite subagentes aninhados, mas só a conversa principal declara a linha ATLAS, guarda os gates e escreve no ledger.
-- **`/boost` e `/teamwork-preview`** são orquestradores do próprio Antigravity. Não use dentro de um trabalho ATLAS: eles não respeitam os gates nem o ledger.
-- **Workflows (`.agents/workflows/`)** estão sendo trocados por skills no Antigravity. O ATLAS não usa workflows; `/atlas-maestro` e `/<lane>` já funcionam como comandos.
-- **Regras modulares (`.agents/rules/`)** não são necessárias. Se o `AGENTS.md` do projeto ficar grande demais, mova regras do projeto (não o bloco ATLAS) para `.agents/rules/*.md` com `trigger: model_decision`.
+- **Orquestradores nativos acoplados ao ATLAS:** em vez de proibir os comandos nativos, o `atlas-maestro` os acopla às fases: `/grill-me` na Descoberta, `/plan` (ou `enter_plan_mode` no Gemini CLI) no Gate 1, `/boost` para `fix` complexo, `/swarm` para tarefas/auditorias paralelas independentes (workers em `Waiting` gastam 0 tokens), `/run-workflow` para lotes com JSON Schema fora do contexto principal e `/teamwork` / `/goal` em projetos `large` multi-milestone (mantendo o Gate 2 antes de push/merge).
+- **Economia de tokens:** handoff **Pointer-First** (`arquivo#Lx-Ly`), reuso de subagentes `Idle` via `send_message` (sem polling em loop), `strategic-compact` e `context-budget` entre marcos.
+- **Diferenciação App vs CLI vs Gemini CLI:** `antigravity` usa `view_file`/`write_to_file`/`replace_file_content`; `antigravity-cli` usa `read_file`/`write_file`/`edit_file` + `invoke_subagent`; `gemini-cli` instala agentes em `.gemini/agents/` e bloco em `GEMINI.md` com ferramentas nativas (`read_file`, `replace`, `run_shell_command`, `glob`, `write_todos`).
+- **Workflows (`.agents/workflows/`)** estão sendo trocados por skills no Antigravity. O ATLAS usa skills (`/atlas-maestro`, `/atlas-lane-design`, `/atlas-lane-design-3d`, `/atlas-lane-motion`).
 - **Hooks do ECC** não são instalados no Antigravity.
 
 ## 7. Manutenção
